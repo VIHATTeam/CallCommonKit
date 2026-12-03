@@ -1,0 +1,10 @@
+framework module CallCommonKit {
+  umbrella header "CallCommonKit.h"
+  export *
+
+  module * { export * }
+}
+
+module CallCommonKit.Swift {
+  header "CallCommonKit-Swift.h"
+}
