@@ -2,31 +2,34 @@
 
 ## 1.0.0 — 2026-12-03
 
-API mới hoàn toàn: `CallClient` (Swift, dùng được từ Objective-C). Hướng dẫn: [docs/public/ios-integration.md](docs/public/ios-integration.md).
+A completely new API: `CallClient` (Swift, usable from Objective-C). Guide: [ios/docs/integration.md](ios/docs/integration.md).
 
-### Thêm
-- `CallClient`: một client mỗi process; `setAuthToken`, `register` / `unregister`, `registrationState`.
-- Cuộc gọi: `startCall`, `answer`, `end`, `setMuted`, `setOnHold`, `sendDTMF`, `transfer`, chuyển máy có tham vấn
-  (`startConsult` / `completeConsult` / `cancelConsult`), `audioOutput` / `availableAudioOutputs`. Mỗi lệnh có bản
-  `async` và bản completion.
-- `Call`: ảnh chụp bất biến của cuộc gọi (trạng thái, chiều, mute / giữ máy, `endReason`, `connectedAt`).
-- Delegate trên main queue: `registrationChanged`, `incomingCall`, `callChanged`, `callEnded`, `consultChanged`,
-  `audioOutputChanged`; sự kiện của một cuộc gọi luôn đúng thứ tự.
-- Push: `.managed` (SDK tự giữ PushKit + CallKit, mặc định) hoặc `.forwarded` (`handleIncomingPush`,
+### Added
+- `CallClient`: one client per process; `setAuthToken`, `register` / `unregister`, `registrationState`.
+- Calls: `startCall`, `answer`, `end`, `setMuted`, `setOnHold`, `sendDTMF`, `transfer`, attended transfer
+  (`startConsult` / `completeConsult` / `cancelConsult`), `audioOutput` / `availableAudioOutputs`. Every command has
+  both an `async` and a completion-handler form.
+- `Call`: an immutable snapshot of a call (state, direction, mute / hold, `endReason`, `connectedAt`).
+- Delegate callbacks on the main queue: `registrationChanged`, `incomingCall`, `callChanged`, `callEnded`,
+  `consultChanged`, `audioOutputChanged`; a call's events always arrive in order.
+- Push: `.managed` (the SDK owns PushKit and CallKit, the default) or `.forwarded` (`handleIncomingPush`,
   `setVoIPPushToken`).
-- `keepRegisteredInForeground`: nhận cuộc gọi trực tiếp khi app đang mở, luồng push khi ở background.
-- `CCKError` với mã cố định 1–18 (18 `tlsUntrusted`: chứng chỉ TLS của tổng đài không hợp lệ); `logHandler` để nhận log.
-- `fetchExtensions()`: danh sách máy nhánh của người dùng, kèm `credentials` để `register`.
-- `uploadLogs()`: gửi log gần đây (đã che dữ liệu nhạy cảm) cho bộ phận hỗ trợ.
+- `keepRegisteredInForeground`: receive calls directly while the app is open, fall back to the push flow in the
+  background.
+- `CCKError` with stable codes 1–18 (18 `tlsUntrusted`: the PBX's TLS certificate is not valid); `logHandler` for
+  receiving log lines.
+- `fetchExtensions()`: the user's extensions, each with the `credentials` needed for `register`.
+- `uploadLogs()`: send recent logs (already masked) to support.
 
-### Thay đổi so với SDK 1.x
-- Toàn bộ API 1.x (client tĩnh, đối tượng cuộc gọi sống, các notification đổi trạng thái, …) không còn public; app
-  không cần tự tạo provider CallKit hay `PKPushRegistry`.
-- Đăng nhập bằng token Bearer của app, không gửi mật khẩu máy nhánh lên backend trong header.
+### Changes from SDK 1.x
+- The entire 1.x API (static client, live call objects, state-change notifications, …) is no longer public; apps no
+  longer need to create their own CallKit provider or `PKPushRegistry`.
+- Sign-in uses the app's Bearer token; the extension's SIP password is never sent to the backend in a header.
 
-### Bảo mật
-- Tín hiệu SIP qua TLS, chứng chỉ tổng đài được kiểm tra (chuỗi tin cậy, hạn dùng, tên miền); chứng chỉ không hợp lệ thì
-  không kết nối và báo `tlsUntrusted`.
-- Khoá mã hoá cuộc gọi sinh bằng bộ sinh số ngẫu nhiên an toàn của hệ thống.
-- Mật khẩu SIP lưu trong Keychain (chỉ trên máy này); log không chứa mật khẩu, token hay số điện thoại đầy đủ.
-- Kèm `PrivacyInfo.xcprivacy` và `THIRD_PARTY_NOTICES.md`.
+### Security
+- SIP signaling over TLS, with the PBX certificate verified (trust chain, validity period, host name); an invalid
+  certificate means no connection and a `tlsUntrusted` error.
+- Call encryption keys come from the system's secure random generator.
+- SIP passwords are stored in the Keychain (on this device only); logs never contain passwords, tokens or full
+  phone numbers.
+- Ships with `PrivacyInfo.xcprivacy` and `THIRD_PARTY_NOTICES.md`.
