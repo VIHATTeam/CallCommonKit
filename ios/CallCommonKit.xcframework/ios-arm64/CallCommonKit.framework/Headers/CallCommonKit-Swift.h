@@ -537,7 +537,8 @@ SWIFT_ENUM_FWD_DECL(NSInteger, CCKLogLevel)
 /// Settings of a <code>CallClient</code>, fixed when it is created.
 SWIFT_CLASS_NAMED("CallClientConfiguration")
 @interface CCKCallClientConfiguration : NSObject
-/// Default <code>.production</code>.
+/// Default <code>.production</code>. Set <code>.automatic</code> to follow the signing profile, which is what a debug build on a
+/// device needs: Xcode signs it for the sandbox gateway, and <code>.production</code> then makes every push disappear.
 @property (nonatomic) enum CCKPushEnvironment pushEnvironment;
 /// Default <code>.managed</code>.
 @property (nonatomic) enum CCKPushKitMode pushKit;
@@ -705,9 +706,14 @@ typedef SWIFT_ENUM_NAMED(NSInteger, CCKNetworkType, "NetworkType", open) {
 };
 
 /// Which push environment the app’s VoIP push certificate belongs to.
+/// A VoIP push token carries no marker of its environment: a sandbox token sent to the production APNs gateway (or
+/// the reverse) is accepted and then silently never delivered. Use <code>.automatic</code> unless the app must override it.
 typedef SWIFT_ENUM_NAMED(NSInteger, CCKPushEnvironment, "PushEnvironment", open) {
   CCKPushEnvironmentProduction = 0,
   CCKPushEnvironmentSandbox = 1,
+/// Read <code>aps-environment</code> from the app’s embedded provisioning profile: <code>development</code> means sandbox, anything
+/// else — including an App Store build, which embeds no profile — means production.
+  CCKPushEnvironmentAutomatic = 2,
 };
 
 /// Who owns the VoIP push registry.

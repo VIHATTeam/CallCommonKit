@@ -46,7 +46,7 @@ The public API consists of the types below. The name in the second column is the
 | `RegistrationState` | `CCKRegistrationState` | enum | SIP registration state |
 | `AudioOutput` | `CCKAudioOutput` | enum | Audio output (speaker, headphones, Bluetooth…) |
 | `NetworkType` | `CCKNetworkType` | enum | The network the device is currently using |
-| `PushEnvironment` | `CCKPushEnvironment` | enum | VoIP push certificate environment (production / sandbox) |
+| `PushEnvironment` | `CCKPushEnvironment` | enum | VoIP push certificate environment (production / sandbox / automatic) |
 | `PushKitMode` | `CCKPushKitMode` | enum | Whether the SDK owns PushKit, or the app owns it and forwards |
 | `LogLevel` | `CCKLogLevel` | enum | Log verbosity |
 | `CCKError` | `CCKError` | enum (Error) | SDK error codes, 1–18 |
@@ -668,7 +668,7 @@ Create it with `init()` (`[[CCKCallClientConfiguration alloc] init]`), then set 
 
 | Property | Type | Default | Meaning | When to change it |
 |---|---|---|---|---|
-| `pushEnvironment` | `PushEnvironment` | `.production` | Which environment the app's VoIP push certificate belongs to | `.sandbox` for Debug builds run from Xcode; `.production` for TestFlight and the App Store |
+| `pushEnvironment` | `PushEnvironment` | `.production` | Which environment the app's VoIP push certificate belongs to | `.automatic` in almost every app: the SDK follows the signing profile, so Debug builds get the sandbox gateway and App Store builds get production. Set `.production` or `.sandbox` by hand only when the build is signed one way and pushed the other |
 | `pushKit` | `PushKitMode` | `.managed` | Whether the SDK owns PushKit, or the app owns it and forwards | `.forwarded` when the app already has its own `PKPushRegistry` (a Flutter or React Native plugin, or another push SDK) |
 | `keepRegisteredInForeground` | `Bool` | `false` | Stay registered over SIP while the app is in the foreground | `true` when the app is an always-open softphone and you want incoming calls to reach the app directly, without waiting for a push |
 | `logLevel` | `LogLevel` | `.info` | Verbosity of the SDK's logs | `.debug` while debugging; `.error` or `.warning` for release builds if you want fewer logs |
@@ -1040,8 +1040,10 @@ Do not show "disconnected" when you see `.onDemand`.
 |---|---|---|
 | `.production` | 0 | A production-environment VoIP push certificate (TestFlight, App Store) — **the default** |
 | `.sandbox` | 1 | A sandbox certificate (Debug builds run straight from Xcode) |
+| `.automatic` | 2 | Read `aps-environment` from the app's embedded provisioning profile: `development` means sandbox, anything else — including an App Store build, which embeds no profile — means production (since 1.0.1) |
 
-Picking the wrong environment is the most common reason incoming calls fail to wake the app.
+Picking the wrong environment is the most common reason incoming calls fail to wake the app: a token sent to the wrong
+gateway is accepted and then silently never delivered. `.automatic` removes the guesswork and is recommended.
 
 ### 5.12 `PushKitMode`
 

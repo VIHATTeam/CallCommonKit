@@ -36,7 +36,7 @@ keep it for the lifetime of the app.
 ```swift
 func application(_ app: UIApplication, didFinishLaunchingWithOptions options: ...) -> Bool {
     let config = CallClientConfiguration()
-    config.pushEnvironment = .production      // .sandbox for Debug builds (sandbox VoIP certificate)
+    config.pushEnvironment = .automatic       // follow the signing profile (recommended)
     config.pushKit = .managed                 // default: the SDK owns PushKit and CallKit
     client = try? CallClient(configuration: config)
     client?.delegate = self

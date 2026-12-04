@@ -82,8 +82,10 @@ The SDK uploads recent log lines (`.info` and above, already masked) to the supp
 Check in order:
 
 1. **App capabilities** — are *Push Notifications* and *Background Modes → Voice over IP* enabled?
-2. **Push certificate** — `config.pushEnvironment` must match the certificate in use: `.sandbox` for builds run from
-   Xcode, `.production` for TestFlight and App Store builds. A mismatch is by far the most common cause.
+2. **Push certificate** — `config.pushEnvironment` must match the certificate in use. A mismatch is by far the most
+   common cause, and it is silent: the token is accepted and the push is simply never delivered. Since 1.0.1, set
+   `.automatic` and the SDK reads the signing profile itself. Setting it by hand means `.sandbox` for builds run from
+   Xcode and `.production` for TestFlight and App Store builds.
 3. **Is the device registered?** — `SIPCredentials.extensionId` must have a value, or the PBX does not know which
    device to push to. Get it from `fetchExtensions()`.
 4. **Push mode** — with `.forwarded`, your app must forward *every* VoIP push into `handleIncomingPush`. Miss one and
@@ -147,6 +149,17 @@ your dependency and update.
 **Manual:** replace the `CallCommonKit.xcframework` directory with the new one.
 
 After upgrading, read the [CHANGELOG](../../CHANGELOG.md) and test one outgoing and one incoming call.
+
+**If SwiftPM refuses to resolve 1.0.0** with *"Revision … does not match previously recorded value"*: the 1.0.0 tag was
+republished shortly after release on 2026-12-03, and SwiftPM pins the commit a tag resolved to the first time it saw
+it. Move to **1.0.1** — a fresh version resolves cleanly and needs nothing else. If you must stay on 1.0.0, delete the
+recorded fingerprint and resolve again:
+
+```bash
+rm -f ~/Library/org.swift.swiftpm/security/fingerprints/callcommonkit-*.json
+```
+
+No release after 1.0.0 moves a published tag; the publishing script now refuses to.
 
 ### 3.3 Verifying the build you are using
 

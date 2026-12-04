@@ -59,6 +59,7 @@ OS             App                         SDK
 
 This must match the VoIP push certificate the build is using:
 
+- `.automatic` (recommended, since 1.0.1) — the SDK reads the signing profile and picks the matching gateway.
 - `.production` (default) — TestFlight and App Store builds, and Ad-Hoc builds signed with a production profile.
 - `.sandbox` — Debug builds run from Xcode.
 

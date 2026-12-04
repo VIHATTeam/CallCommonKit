@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.1 — 2026-12-04
+
+### Added
+- `PushEnvironment.automatic`: the SDK reads `aps-environment` from the app's embedded provisioning profile and picks
+  the matching APNs gateway. A build signed for development gets the sandbox gateway; an App Store build, which embeds
+  no profile, gets production. Recommended over setting `.production` / `.sandbox` by hand — a token sent to the wrong
+  gateway is accepted and then never delivered, with nothing in the logs to show for it.
+
+### Notes
+- `pushEnvironment` still defaults to `.production`, so existing apps are unaffected. Set `.automatic` to opt in.
+- Version 1.0.0 is unchanged. If SwiftPM refuses to resolve it with *"does not match previously recorded value"*,
+  move to 1.0.1; see [ios/docs/operations.md](ios/docs/operations.md).
+
 ## 1.0.0 — 2026-12-03
 
 A completely new API: `CallClient` (Swift, usable from Objective-C). Guide: [ios/docs/integration.md](ios/docs/integration.md).

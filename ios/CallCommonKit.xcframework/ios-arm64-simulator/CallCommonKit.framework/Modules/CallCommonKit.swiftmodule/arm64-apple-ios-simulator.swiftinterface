@@ -165,6 +165,7 @@ import _SwiftConcurrencyShims
 @objc(CCKPushEnvironment) public enum PushEnvironment : Swift.Int {
   case production = 0
   case sandbox = 1
+  case automatic = 2
   public init?(rawValue: Swift.Int)
   public typealias RawValue = Swift.Int
   public var rawValue: Swift.Int {
