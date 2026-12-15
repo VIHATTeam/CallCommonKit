@@ -1,7 +1,7 @@
 # CallCommonKit for iOS — Integration Guide
 
 > **Audience:** iOS developers integrating voice calling into an app.
-> **Version:** 1.0.0 · iOS 13.0+ · Swift 5 / Objective-C
+> **Version:** 1.0.2 · iOS 15.0+ · Swift 5 / Objective-C
 
 The public API is a **single class, `CallClient`**, plus its supporting types (`Call`, `CallState`, …). Every callback
 and completion handler runs on the **main queue**. There is **one** `CallClient` per process.

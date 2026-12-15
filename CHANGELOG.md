@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.0.2 — 2026-12-15
+
+### Fixed
+- **Incoming calls kept their registration.** When the Contact was rewritten to the public address, the SDK used to put
+  the new Contact and the old one (`expires=0`) in a single REGISTER; a PBX registrar drops both, leaving the extension
+  with no binding for this phone. The old Contact is now unregistered in its own REGISTER before the new one is
+  registered, in every flow.
+- **`logLevel` now applies to the SDK's own log lines.** It only ever set the engine's verbosity, so debug lines —
+  including SIP traces — were written in release builds whatever the integrator asked for. Lines below the level are
+  dropped before being formatted.
+- **DNS prewarm works on IPv6-only networks.** The lookup asked for IPv4 addresses only, so on an IPv6-only network it
+  always failed and warned once per host. It now accepts either family and lets DNS64 return the synthesised address.
+- A call ended by the spam check now gets its grace period measured from the moment the account registers, not from the
+  push. A phone that registered quickly used to be cut off sooner than a slow one.
+
+### Changed
+- **Minimum iOS is now 15.0** (was 13.0). Xcode 27, which this release is built with, no longer supports a deployment
+  target below 15.0. Apps that still target iOS 13 or 14 must stay on 1.0.1.
+- The SIP port is taken from the PBX's SRV records (`_sips._tcp` / `_sip._tls` of the proxy host) instead of a fixed
+  value, so a PBX that moves its port keeps working without an SDK release. Set `CCK_SIP_PORT` only for a PBX that
+  publishes no SRV records.
+- The push payload's callee field is read from `toExtension`, falling back to the older `toUser`.
+
+### Known limitations
+- **Incoming calls do not complete.** The push arrives and CallKit rings, but the PBX sends no INVITE, so the call ends
+  after the grace period. Under investigation with the PBX team; outgoing calls are unaffected.
+- Video is not covered by this release.
+
 ## 1.0.1 — 2026-12-04
 
 ### Added

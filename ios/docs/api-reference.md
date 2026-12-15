@@ -1,7 +1,7 @@
 # CallCommonKit iOS — API Reference (1.0.0)
 
 > **Audience:** developers integrating a voice calling SDK into an iOS app.
-> **Version:** 1.0.0 · iOS 13.0+ · Swift 5 / Objective-C · dynamic framework (xcframework).
+> **Version:** 1.0.2 · iOS 15.0+ · Swift 5 / Objective-C · dynamic framework (xcframework).
 > Step-by-step integration guide: [integration.md](integration.md). This document lists **every** public API.
 
 Three rules run through everything below:
@@ -1186,6 +1186,26 @@ do {
     showAlert("Call failed (code \(error.rawValue))")
 } catch {
     showAlert("Call failed")
+}
+```
+
+**When Swift hands you an `NSError`** — from a completion handler or a delegate method — cast it rather than compare
+strings. `CCKErrorDomain` is an Objective-C constant and is not visible in Swift; the domain's *value* is the string
+`"CallCommonKit.CCKError"`:
+
+```swift
+client.startCall(to: "0901234567") { call, error in
+    guard let error = error else { return }
+    if let cckError = error as? CCKError {          // preferred: no string involved
+        switch cckError {
+        case .permissionDenied: self.showMicrophoneSettingsPrompt()
+        case .callInProgress:   self.showAlert("Another call is in progress")
+        default:                self.showAlert("Call failed (code \(cckError.rawValue))")
+        }
+    } else if (error as NSError).domain == "CallCommonKit.CCKError" {
+        // Only if you must work with the raw NSError: the domain is the string, not the constant's name.
+        self.showAlert("Call failed (code \((error as NSError).code))")
+    }
 }
 ```
 

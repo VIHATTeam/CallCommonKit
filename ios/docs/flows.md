@@ -2,7 +2,7 @@
 
 > **Audience:** iOS app developers who have read the [integration guide](integration.md) and need to know *what happens when*
 > so they can put their own code in the right place.
-> **Version:** 1.0.0 · iOS 13.0+ · Swift 5 / Objective-C
+> **Version:** 1.0.2 · iOS 15.0+ · Swift 5 / Objective-C
 
 This document describes the order of events. The API surface, setup, and the full error-code table live in `integration.md`;
 error codes appear here only when they are the outcome of a specific step.
