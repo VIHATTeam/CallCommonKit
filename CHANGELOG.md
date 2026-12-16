@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.3 — 2026-12-15
+
+### Fixed
+- **Swift Package Manager could not resolve 1.0.2.** Its `Package.swift` declared `platforms: [.iOS(.v15)]` under
+  `swift-tools-version:5.3`, but `.v15` only exists from PackageDescription 5.5 — every app resolving the package got
+  `error: 'v15' is unavailable` and `Invalid manifest`. The manifest now declares `swift-tools-version:5.5`. CocoaPods
+  was unaffected. **Anyone on 1.0.2 should move to 1.0.3**; 1.0.2 cannot be installed through SwiftPM.
+
+### Documentation
+- Requirements now state **Xcode 27 or later**. The shipped Swift module interface is written by the Swift 6.4
+  compiler, which uses the module-selector form for qualified names (`Swift::Int`); Xcode 26 and earlier cannot parse
+  it when they rebuild the module from the interface. Apps that must stay on Xcode 26, or support iOS 13/14, should
+  pin 1.0.1.
+
+### Notes
+- No functional change from 1.0.2: same framework behaviour, same API. Only the package manifest and the documentation
+  differ.
+- The release scripts now compile the generated manifest (`swift package dump-package`) before writing the artifacts
+  and again before tagging the public repo, so a manifest that an integrator cannot resolve stops the release.
+
 ## 1.0.2 — 2026-12-15
 
 ### Fixed
@@ -16,6 +36,9 @@
   push. A phone that registered quickly used to be cut off sooner than a slow one.
 
 ### Changed
+- **Xcode 27 is now required.** The shipped Swift module interface is written by the Swift 6.4 compiler, which uses the
+  module-selector form for qualified names (`Swift::Int`). Xcode 26 and earlier cannot parse it and fail when they
+  rebuild the module from the interface. Apps that must stay on Xcode 26 should pin 1.0.1.
 - **Minimum iOS is now 15.0** (was 13.0). Xcode 27, which this release is built with, no longer supports a deployment
   target below 15.0. Apps that still target iOS 13 or 14 must stay on 1.0.1.
 - The SIP port is taken from the PBX's SRV records (`_sips._tcp` / `_sip._tls` of the proxy host) instead of a fixed

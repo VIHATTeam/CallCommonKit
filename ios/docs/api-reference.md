@@ -1,7 +1,7 @@
 # CallCommonKit iOS — API Reference (1.0.0)
 
 > **Audience:** developers integrating a voice calling SDK into an iOS app.
-> **Version:** 1.0.2 · iOS 15.0+ · Swift 5 / Objective-C · dynamic framework (xcframework).
+> **Version:** 1.0.3 · iOS 15.0+ · **Xcode 27+** · Swift 5 / Objective-C · dynamic framework (xcframework).
 > Step-by-step integration guide: [integration.md](integration.md). This document lists **every** public API.
 
 Three rules run through everything below:

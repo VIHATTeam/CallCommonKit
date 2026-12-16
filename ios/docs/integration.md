@@ -1,7 +1,7 @@
 # CallCommonKit for iOS — Integration Guide
 
 > **Audience:** iOS developers integrating voice calling into an app.
-> **Version:** 1.0.2 · iOS 15.0+ · Swift 5 / Objective-C
+> **Version:** 1.0.3 · iOS 15.0+ · **Xcode 27+** · Swift 5 / Objective-C
 
 The public API is a **single class, `CallClient`**, plus its supporting types (`Call`, `CallState`, …). Every callback
 and completion handler runs on the **main queue**. There is **one** `CallClient` per process.
@@ -13,6 +13,21 @@ This guide takes you from nothing to your first call. When you need more depth:
 | Every class, method and parameter in detail | [api-reference.md](api-reference.md) |
 | Event order — what happens when | [flows.md](flows.md) |
 | Logging, troubleshooting, version upgrades | [operations.md](operations.md) |
+
+## 0. Requirements
+
+| | |
+|---|---|
+| iOS | 15.0 or later |
+| Xcode | **27 or later** |
+| Language | Swift 5 or Objective-C |
+
+**Xcode 27 is a hard requirement from 1.0.2 on.** The framework ships a Swift module interface built by the Swift 6.4
+compiler, which writes qualified names in the module-selector form (`Swift::Int`). Xcode 26 and earlier cannot parse it
+and fail with a syntax error when they rebuild the module from the interface.
+
+Apps that must stay on Xcode 26 or support iOS 13/14 should pin **1.0.1**, which was built with Swift 6.3 and targets
+iOS 13.0.
 
 ## 1. Installation
 
