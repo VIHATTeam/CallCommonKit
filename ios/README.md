@@ -1,6 +1,6 @@
 # CallCommonKit for iOS
 
-**Version 1.0.3** · iOS 13.0+ · Swift 5 / Objective-C · Dynamic framework (xcframework)
+**Version 1.0.4** · iOS 13.0+ · Swift 5 / Objective-C · Dynamic framework (xcframework)
 
 ## Documentation
 
@@ -16,12 +16,12 @@
 
 ### Swift Package Manager
 
-Xcode → *File › Add Package Dependencies…* → enter `https://github.com/VIHATTeam/CallCommonKit.git` → choose version `1.0.3`.
+Xcode → *File › Add Package Dependencies…* → enter `https://github.com/VIHATTeam/CallCommonKit.git` → choose version `1.0.4`.
 
 Or in your own `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/VIHATTeam/CallCommonKit.git", exact: "1.0.3")
+.package(url: "https://github.com/VIHATTeam/CallCommonKit.git", exact: "1.0.4")
 ```
 
 ### Manual

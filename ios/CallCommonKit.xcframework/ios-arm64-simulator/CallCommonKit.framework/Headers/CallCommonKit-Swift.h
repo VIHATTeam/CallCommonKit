@@ -535,6 +535,7 @@ SWIFT_CLASS_NAMED("CallClient")
 SWIFT_ENUM_FWD_DECL(NSInteger, CCKPushEnvironment)
 SWIFT_ENUM_FWD_DECL(NSInteger, CCKPushKitMode)
 SWIFT_ENUM_FWD_DECL(NSInteger, CCKLogLevel)
+SWIFT_ENUM_FWD_DECL(NSInteger, CCKServerEnvironment)
 /// Settings of a <code>CallClient</code>, fixed when it is created.
 SWIFT_CLASS_NAMED("CallClientConfiguration")
 @interface CCKCallClientConfiguration : NSObject
@@ -549,6 +550,9 @@ SWIFT_CLASS_NAMED("CallClientConfiguration")
 @property (nonatomic) BOOL keepRegisteredInForeground;
 /// Default <code>.info</code>.
 @property (nonatomic) enum CCKLogLevel logLevel;
+/// Which of the packaged backends the SDK talks to. Default <code>.production</code>.
+/// Use <code>.development</code> for your own testing only — it is a shared test system, not a sandbox per app.
+@property (nonatomic) enum CCKServerEnvironment environment;
 /// Firebase project of the app, sent with the push registration (optional).
 @property (nonatomic, copy) NSString * _Nullable firebaseProjectId;
 /// Receives every SDK log line (level, text) on the thread that wrote it: keep it fast, hop to your own queue.
@@ -755,6 +759,14 @@ SWIFT_CLASS_NAMED("SIPCredentials")
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
+
+/// Which packaged backend the SDK talks to. Both URLs ship inside the SDK; the app only picks one.
+typedef SWIFT_ENUM_NAMED(NSInteger, CCKServerEnvironment, "ServerEnvironment", open) {
+/// The live system. Default.
+  CCKServerEnvironmentProduction = 0,
+/// The test system, for integration work before going live.
+  CCKServerEnvironmentDevelopment = 1,
+};
 
 #endif // defined(__OBJC__)
 #if __has_attribute(external_source_symbol)

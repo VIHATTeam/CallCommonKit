@@ -61,6 +61,18 @@ func application(_ app: UIApplication, didFinishLaunchingWithOptions options: ..
 
 `CallClient(configuration:)` throws `CCKError.engineInUse` if another client already exists in the process.
 
+### Choosing the server (production / development)
+
+Both server endpoints ship inside the SDK; the app only picks which one to use:
+
+```swift
+config.environment = .production    // default — the live system
+config.environment = .development   // the test system, for integration work
+```
+
+There is no URL to configure: one build of the SDK serves both, so moving an app from testing to
+production is a one-line change and not a different dependency.
+
 ## 3. Signing in an extension
 
 ```swift

@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.4 — 2026-12-16
+
+### Added
+- **Pick the server with one line.** `CallClientConfiguration.environment` selects between the two backends the SDK
+  ships with: `.production` (default, the live system) and `.development` (the test system, for integration work).
+  Both endpoints are baked into every build, so a single xcframework serves both and moving an app from testing to
+  production is a one-line change rather than a different dependency. Apps never configure a URL.
+
+  ```swift
+  let config = CallClientConfiguration()
+  config.environment = .development   // default is .production
+  let client = try CallClient(configuration: config)
+  ```
+
+### Fixed
+- **A missing server endpoint was reported as a missing auth token.** Calls that need the backend
+  (`fetchExtensions`, push registration, log upload) failed with `.authTokenMissing`, which sent integrators to
+  inspect their login flow while the SDK simply had no endpoint to call. They now fail with `.backendUnavailable`
+  and log `CCK-BACKEND-NO-BASE-URL`.
+- The per-realm PBX host lookup (`/pbx-endpoints`) read the packaged URL directly instead of the one in use, so it
+  could talk to a different deployment than the rest of the SDK. It now follows `environment` like every other call.
+
+### Known limitations
+- **`.production` is not serving yet.** The production backend is still being rolled out: every `voip-svc` path on
+  the production host currently answers 404. Integrate against `.development` for now and switch the single line
+  once the backend goes live — no SDK update is needed for that.
+- Incoming calls over VoIP push are still not delivered by the PBX (unchanged from 1.0.3); outgoing calls, audio,
+  and post-call quality metrics work. Video is not released.
+
 ## 1.0.3 — 2026-12-15
 
 ### Fixed

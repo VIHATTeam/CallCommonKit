@@ -204,11 +204,21 @@ import _SwiftConcurrencyShims
     get
   }
 }
+@objc(CCKServerEnvironment) public enum ServerEnvironment : Swift::Int {
+  case production = 0
+  case development = 1
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
 @_inheritsConvenienceInitializers @objc(CCKCallClientConfiguration) final public class CallClientConfiguration : ObjectiveC::NSObject {
   @objc final public var pushEnvironment: CallCommonKit::PushEnvironment
   @objc final public var pushKit: CallCommonKit::PushKitMode
   @objc final public var keepRegisteredInForeground: Swift::Bool
   @objc final public var logLevel: CallCommonKit::LogLevel
+  @objc final public var environment: CallCommonKit::ServerEnvironment
   @objc final public var firebaseProjectId: Swift::String?
   @objc final public var logHandler: ((CallCommonKit::LogLevel, Swift::String) -> Swift::Void)?
   @objc override dynamic public init()
@@ -350,3 +360,6 @@ extension CallCommonKit::LogLevel : Swift::RawRepresentable {}
 extension CallCommonKit::RegistrationState : Swift::Equatable {}
 extension CallCommonKit::RegistrationState : Swift::Hashable {}
 extension CallCommonKit::RegistrationState : Swift::RawRepresentable {}
+extension CallCommonKit::ServerEnvironment : Swift::Equatable {}
+extension CallCommonKit::ServerEnvironment : Swift::Hashable {}
+extension CallCommonKit::ServerEnvironment : Swift::RawRepresentable {}
