@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.5 — 2026-12-17
+
+### Fixed
+- **Only the first incoming call of a session rang.** The SDK unregisters after each call to save battery, and was
+  meant to register again when the next push arrives — but the REGISTER was never sent. From the second incoming
+  call on, the PBX had no binding to route the INVITE to: CallKit showed the call, no INVITE arrived, and answering
+  failed. Outgoing calls were unaffected, which is why this looked like a PBX problem. Each incoming push now
+  registers and waits for the `200 OK` before reporting the device ready.
+- **A call arriving after a quiet period took about 3 seconds to ring.** Restarting the media engine waited a fixed
+  3 s for its network resources to be released, however long that actually took. The SDK now waits for the release
+  itself — measured at 110–130 ms on device — and keeps the 3 s only as a safety limit. Calls that follow a pause
+  long enough to tear the engine down now ring as fast as back-to-back calls: measured 0.05–0.37 s from push to
+  INVITE, against roughly 3.4 s before.
+- **A UI freeze while a call was being cleaned up.** Ending a call that never played a ringback tone built one just
+  to stop it, which ran engine work on the main thread.
+
+### Notes
+- No API changes. Upgrading from 1.0.4 needs no code change.
+- `.production` still points at a deployment that is not live yet; use `.development` for integration work.
+
 ## 1.0.4 — 2026-12-16
 
 ### Added
