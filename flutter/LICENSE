@@ -1,0 +1,42 @@
+CallCommonKit Flutter plugin (call_common_kit)
+Copyright (c) 2026 OMI JSC, a member of VIHAT Group. All rights reserved.
+
+This software, including its compiled binaries, Dart source, documentation and example
+code (the "Software"), is proprietary to OMI JSC. It is licensed, not sold.
+
+1. Grant. Subject to these terms and to any written agreement between you and OMI JSC or
+   VIHAT Group (the "Agreement"), you may download the Software, integrate it unmodified
+   into your own applications, and distribute it in compiled form only as part of those
+   applications, solely to connect to calling services provided by OMI JSC or VIHAT Group
+   under an active account. You may adapt the example code for use in your applications.
+
+2. Restrictions. Except as the Agreement expressly allows, you may not:
+   (a) modify, decompile, disassemble or reverse engineer the binaries, except to the
+       extent applicable law expressly permits it despite this restriction;
+   (b) distribute the Software on its own, or sublicense, sell, rent or lease it;
+   (c) use the Software with calling services other than those of OMI JSC or VIHAT Group,
+       or to build a competing product;
+   (d) remove or alter any copyright, license or proprietary notice.
+
+3. Third-party components. The Software includes third-party components listed in
+   THIRD_PARTY_NOTICES.md, each licensed under its own terms. Nothing in this license
+   limits the rights those licenses grant you.
+
+4. Ownership. OMI JSC and its licensors keep all rights, title and interest in the
+   Software. All rights not expressly granted are reserved.
+
+5. Agreement. If the Agreement conflicts with this license, the Agreement prevails.
+
+6. Termination. This license ends automatically if you breach it or when the Agreement
+   ends. You must then stop using and distributing the Software.
+
+7. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+   AND NONINFRINGEMENT, EXCEPT AS THE AGREEMENT PROVIDES.
+
+8. Limitation of liability. TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL OMI JSC,
+   VIHAT GROUP OR THEIR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR
+   CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF THE SOFTWARE, EXCEPT AS THE AGREEMENT
+   PROVIDES.
+
+9. Governing law. This license is governed by the laws of Vietnam.
