@@ -1,0 +1,51 @@
+# Changelog — CallCommonKit for Android
+
+All notable changes to the Android SDK. Maven coordinates: `one.omicx:callcommonkit`.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] — 2026-12-21
+
+First public release. Voice calls only; the public API matches CallCommonKit for iOS 1.0.x, so cross-platform
+bridges (Flutter, React Native) can use the same calls on both platforms.
+
+### Added
+- **`CallClient`** — one client per app process: set the user's auth token, list their extensions, register an
+  extension, place, answer and end calls, mute, hold, DTMF, transfer and consult, choose the audio output
+  (`audioOutput`, `availableAudioOutputs`) and upload logs for support.
+- **`Call`** with state, direction, end reason and live **call quality** (MOS, jitter, packet loss, round-trip time).
+- **Error codes 1–18** in `CCKError`, numbered as on iOS.
+- **Incoming calls by FCM push**, either received by the SDK or forwarded from the app's own messaging service.
+  On Android 8.0+ calls go through the system Telecom framework (self-managed); on Android 7.x through notifications.
+- **Call notifications** in the system call style (answer and decline from the notification, full screen on the lock
+  screen), an ongoing-call notification, and a **missed-call notification** with a *Call back* action
+  (`CallClientConfiguration.showsMissedCallNotification`, on by default).
+- **Built-in call screen** used whenever the app is not in the foreground (lock screen, background, notification
+  tap), with English and Vietnamese texts. Colours and texts can be changed through `CallScreenOptions` and by
+  overriding the `cck_*` string resources.
+- **Device call history**: calls are written to the system call log (`includesCallsInRecents`, on by default), and
+  *call back* from the history places the call through the SDK. Other apps and `tel:` links cannot make the SDK
+  place a call: they only open your app with the number.
+- **Pick the server with one line.** `CallClientConfiguration.environment` selects one of the two backends packaged
+  in the SDK: `ServerEnvironment.PRODUCTION` (default) or `ServerEnvironment.DEVELOPMENT` (the shared test system).
+  Apps never configure a URL.
+
+  ```kotlin
+  val config = CallClientConfiguration().apply {
+      environment = ServerEnvironment.DEVELOPMENT   // default is PRODUCTION
+  }
+  ```
+- Calls over TLS with mandatory encrypted media.
+- `missingPermissions()` lists the runtime permissions the app still has to request.
+
+### Requirements
+- Android 7.0 (API 24) or newer; compile SDK 36; Java 17 bytecode (Android Gradle Plugin 8 or newer).
+- ABIs: `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`; native code aligned for 16 KB memory pages.
+
+### Known limitations
+- **`PRODUCTION` is not serving yet.** The production backend is still being rolled out, so backend calls on the default
+  environment fail with `BACKEND_UNAVAILABLE` for now. Integrate against `ServerEnvironment.DEVELOPMENT` and switch the
+  single line once the backend goes live; no SDK update is needed for that.
+- Video calls are not part of 1.0.
+- On Samsung One UI the system call history shows the number only, without the app name; this is a platform limit for
+  third-party calling apps.
+- Apps on Google Play must declare the call-log permission in the Play Console permissions declaration form.
