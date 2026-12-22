@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.6 — 2026-12-22
+
+### Fixed
+- **`keepRegisteredInForeground` stopped working after the first call.** The option asks the SDK to stay registered
+  between calls while the app is in the foreground, but ending a call dropped the registration anyway:
+  `registrationChanged` reported `none` with no error, nothing registered again until the app next came to the
+  foreground, and incoming calls stopped arriving in the meantime. Apps on the default flow (register on a push or
+  an outgoing call) are unaffected — their behaviour is unchanged.
+- **An incoming call that ended before it connected was never reported as ended.** When a call was declined on the
+  CallKit screen, cancelled by the caller, or simply never completed its setup, the app received `incomingCall` and
+  then nothing: the call stayed in `activeCalls` as ringing until sign-out, and because the SDK still believed a call
+  was live it kept the engine awake in the background. Every such call now reports exactly one `callEnded`.
+
+### Notes
+- No API changes. Upgrading from 1.0.5 needs no code change.
+- Both fixes come from reports against 1.0.5; the second also restores the guarantee that every `incomingCall` is
+  followed by exactly one `callEnded`.
+- `.production` still points at a deployment that is not live yet; use `.development` for integration work.
+
 ## 1.0.5 — 2026-12-17
 
 ### Fixed
