@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.0.1 — 2026-12-22
+
+| Native SDK | Version | Flutter tested |
+|---|---|---|
+| CallCommonKit iOS | 1.0.7 | 3.47.1, 3.50.1 (builds) |
+| CallCommonKit Android | 1.0.1 | 3.47.1, 3.50.1 (builds) |
+
+No Dart API change: upgrade by changing the version only.
+
+### Changed
+
+- An incoming push call that the SDK ends itself (the call never arrived after the push, or the caller hung up before
+  it did) now ends with `CallEndReason.missed` instead of `declined`, on both platforms. A call the user declines still
+  ends with `declined`. Update your code if it treats `declined` as "the user said no".
+- Android: the SDK call screen (lock screen, background, notifications) follows the layout of a typical active-call
+  screen: round 72 dp buttons without labels, a latency / jitter / packet-loss row instead of the quality chart, and the
+  End button alone at the bottom. `config.callScreen` gains `avatarTextColor` and `avatarRingColor`. String resources
+  `cck_call_avatar_unknown`, `cck_call_direction_incoming`, `cck_call_direction_outgoing` and
+  `cck_call_ended_caller_hung_up` were added; `cck_call_quality*` were removed (an override of a removed key is ignored).
+
+### Fixed
+
+- iOS: with `keepRegisteredInForeground` on, the registration is kept after a call ends while the app is in the
+  foreground. Before, it dropped to `none` after every call.
+- iOS: an incoming push call that ends before it connects reports exactly one `onCallEnded` and leaves `activeCalls`.
+  Before, it could stay in `activeCalls` as ringing.
+- iOS: from the second incoming call of a session, a call could be cut off about two seconds after it started ringing.
+  Each call now gets its own full wait for the call to arrive.
+- iOS: `register` while already registered (switching extension, or registering again after a new push token) no longer
+  fails with a timeout after 20 seconds.
+- iOS: `register` with new credentials no longer keeps the old ones: a wrong password is reported as a failure, and the
+  previous extension is unregistered when you switch.
+- iOS: a registration refused by the server for a reason other than bad credentials is reported with its SIP status
+  instead of a timeout. A registration replaced by a newer one fails at once instead of hanging.
+- iOS: a push or an outgoing call arriving during `register` no longer makes it report a failure.
+- Android: the speaker button works on devices where it had no effect.
+
+### Known limitations
+
+- iOS: if the app is suspended while an incoming push call waits for the call to arrive, the system call screen can keep
+  ringing after the caller hung up.
+- iOS: when the call arrives before its push (app in the foreground), the push is treated as a second call: a second
+  system call entry appears and ends at once.
+
 ## 1.0.0 — 2026-12-21
 
 | Native SDK | Version | Flutter tested |

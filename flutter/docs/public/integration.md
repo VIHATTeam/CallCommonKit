@@ -24,7 +24,7 @@ errors) are the same on both platforms. The Android native docs live beside the 
    - *Push Notifications*.
    - *Background Modes*: **Voice over IP** and **Audio, AirPlay, and Picture in Picture**.
 3. `ios/Runner/Info.plist`: add `NSMicrophoneUsageDescription` with the text shown in the microphone prompt.
-4. Set the iOS deployment target to 15.0 or later (the minimum of CallCommonKit 1.0.5), and build with Xcode 27 or later.
+4. Set the iOS deployment target to 15.0 or later (the minimum of CallCommonKit 1.0.7), and build with Xcode 27 or later.
 
 ### Simulator builds with CocoaPods
 
@@ -405,7 +405,7 @@ own call screen.
 | `minSdk` | 24 or later |
 | `compileSdk` | 36 |
 | JDK | 17 |
-| CallCommonKit Android | 1.0.0, from Maven Central (`one.omicx:callcommonkit`), pulled in by the plugin |
+| CallCommonKit Android | 1.0.1, from Maven Central (`one.omicx:callcommonkit`), pulled in by the plugin |
 
 In `android/app/build.gradle.kts` set `minSdk = maxOf(flutter.minSdkVersion, 24)`.
 
@@ -464,7 +464,7 @@ Inside the running app your Flutter route is the call screen. Add this filter to
 With it, a tap on a call notification or its Answer action brings your app to the front, and your Dart code shows
 the call from `activeCalls` and the call streams. Without it, the SDK opens its own call screen. When the app is in
 the background, on the lock screen, or started by a push, the SDK's call screen is always used (the Flutter engine is
-not ready in time); set its colours in `config.callScreen` and override its texts with the `cck_*` string resources
+not ready in time); set its colours in `config.callScreen` (including `avatarTextColor` and `avatarRingColor`, ARGB) and override its texts with the `cck_*` string resources
 in `android/app/src/main/res/values*/strings.xml`.
 
 Every call notification (incoming, ongoing, missed) uses one small icon: your drawable `ic_notification` if the app

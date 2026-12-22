@@ -11,7 +11,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        .package(url: "https://github.com/VIHATTeam/CallCommonKit.git", exact: "1.0.5"),
+        .package(url: "https://github.com/VIHATTeam/CallCommonKit.git", exact: "1.0.7"),
     ],
     targets: [
         .binaryTarget(name: "call_common_kit", path: "call_common_kit.xcframework"),

@@ -1,8 +1,8 @@
 group = "vn.vihat.callcommonkit.flutter"
-version = "1.0.0"
+version = "1.0.1"
 
 // Native CallCommonKit Android, same version as the iOS pin policy: exact version, from Maven Central.
-val callCommonKitVersion = "1.0.0"
+val callCommonKitVersion = "1.0.1"
 
 buildscript {
     val kotlinVersion = "2.4.0"
@@ -51,6 +51,6 @@ dependencies {
     // The Kotlin bridge, compiled (no source ships). `api`: GeneratedPluginRegistrant references the plugin class.
     api(files("libs/call_common_kit.jar"))
     // `api`: the host's Application calls setUp { config -> ... } with native types.
-    api("one.omicx:callcommonkit:1.0.0")
+    api("one.omicx:callcommonkit:1.0.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 }
