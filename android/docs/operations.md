@@ -104,7 +104,7 @@ Check in order:
    notification path.
 8. **Is the device registered right now?** With `keepRegisteredInForeground = false` (default) the device registers only
    on a push or when placing a call. That is correct and saves battery.
-9. **Server.** `environment` must point to a backend that is serving: in 1.0.0 use `DEVELOPMENT`.
+9. **Server.** `environment` must point to a backend that is serving: in 1.0.1 use `DEVELOPMENT`.
 
 ### 2.3 The call connects but there is no audio
 
@@ -184,7 +184,7 @@ Each artifact on Maven Central has a GPG signature. To check a downloaded AAR:
 
 ```bash
 gpg --keyserver keyserver.ubuntu.com --recv-keys <published with the release>
-gpg --verify callcommonkit-1.0.0.aar.asc callcommonkit-1.0.0.aar
+gpg --verify callcommonkit-1.0.1.aar.asc callcommonkit-1.0.1.aar
 ```
 
 The output must say `Good signature` with the key fingerprint `<published with the release>`. If it does not, **do not
@@ -259,7 +259,7 @@ The AAR carries native libraries for four ABIs. Play delivers only the ABI of ea
 a user's phone is much smaller than the AAR itself.
 
 **Is the production backend available?**
-Not yet in 1.0.0. Integrate with `ServerEnvironment.DEVELOPMENT` and switch to `PRODUCTION` when it is announced: it is a
+Not yet in 1.0.1. Integrate with `ServerEnvironment.DEVELOPMENT` and switch to `PRODUCTION` when it is announced: it is a
 one-line change.
 
 ---

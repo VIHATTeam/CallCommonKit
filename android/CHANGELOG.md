@@ -3,6 +3,33 @@
 All notable changes to the Android SDK. Maven coordinates: `one.omicx:callcommonkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] — 2026-12-22
+
+### Changed
+- **Call screen layout.** Round 72 dp buttons without labels: keypad, hold and mute on the top row, speaker below,
+  and the end button alone at the bottom. The voice-quality panel is now one row with latency, jitter and packet
+  loss, each coloured by level (latency and jitter also show signal bars). The avatar shows the caller's initial, or
+  `NA` when the caller has no name. Button icons use `secondaryTextColor`; the timer uses `textColor`.
+- **An incoming call the SDK ends by itself is now `MISSED`, not `DECLINED`** — for example when the server never
+  sends the call after the push, or startup takes too long. The user did not decline it. Same behaviour as iOS 1.0.7.
+- The call screen shows **"Caller hung up"** (`cck_call_ended_caller_hung_up`) when an incoming call ends before it
+  is answered and the user did not decline it.
+
+### Fixed
+- **Speaker button had no effect on some outgoing calls** (seen on Android 17): the route request did not reach the
+  system call service, which kept the earpiece. The SDK now routes through its own live call.
+
+### Added
+- Call direction ("Incoming call" / "Outgoing call") at the top of the call screen, with an icon coloured by call
+  state; strings `cck_call_direction_incoming` and `cck_call_direction_outgoing`.
+- `CallScreenOptions.avatarTextColor` and `CallScreenOptions.avatarRingColor` (rings that swell out of the avatar
+  while the call is live, not muted and not on hold).
+- String resources `cck_call_avatar_unknown` and `cck_call_ended_caller_hung_up`.
+
+### Removed
+- String resources `cck_call_quality`, `cck_call_quality_mos`, `cck_call_quality_waiting` and
+  `cck_call_quality_window`, no longer used by the call screen. An app that overrides them can delete them.
+
 ## [1.0.0] — 2026-12-21
 
 First public release. Voice calls only; the public API matches CallCommonKit for iOS 1.0.x, so cross-platform

@@ -1,6 +1,6 @@
 # CallCommonKit for Android — API Reference
 
-> **Version:** 1.0.0 · Package `vn.vihat.callcommonkit` (the only public package)
+> **Version:** 1.0.1 · Package `vn.vihat.callcommonkit` (the only public package)
 
 Conventions used throughout:
 
@@ -193,7 +193,7 @@ class CallClientConfiguration()     // mutable until passed to CallClient
 | `keepRegisteredInForeground` | `Boolean` | `false` | Initial value; changeable later on the client |
 | `logLevel` | `LogLevel` | `INFO` | |
 | `logHandler` | `LogHandler?` | `null` | Receives every log line, on the logging thread |
-| `environment` | `ServerEnvironment` | `PRODUCTION` | Picks one of the two backends built into the SDK. No URL is ever configured. **In 1.0.0 the production backend is not serving yet: use `DEVELOPMENT`** |
+| `environment` | `ServerEnvironment` | `PRODUCTION` | Picks one of the two backends built into the SDK. No URL is ever configured. **In 1.0.1 the production backend is not serving yet: use `DEVELOPMENT`** |
 | `firebaseProjectId` | `String?` | `null` | Sent with the push registration when your app uses several Firebase projects |
 | `includesCallsInRecents` | `Boolean` | `true` | Writes incoming, outgoing and missed calls to the device call history. Needs the `WRITE_CALL_LOG` runtime permission (nothing is written without it) |
 | `showsMissedCallNotification` | `Boolean` | `true` | Posts a "Missed call" notification with a *Call back* action when an incoming call ends as `MISSED`. Turn it off if your app posts its own |
@@ -384,13 +384,15 @@ class CallScreenOptions()                    // colours are ARGB ints (@ColorInt
 |---|---|---|---|
 | `isEnabled` | `Boolean` | `true` | `false` turns the SDK screen off everywhere; your own call activity (if you declare one) is used instead |
 | `backgroundColor` | `Int` | `0xFF121318` | |
-| `textColor` | `Int` | `0xFFE3E2E9` | Light backgrounds work: controls and chart take their colour from this |
-| `secondaryTextColor` | `Int` | `0xFFC5C6D3` | |
+| `textColor` | `Int` | `0xFFE3E2E9` | Caller name and timer; a button that is on is filled with this colour |
+| `secondaryTextColor` | `Int` | `0xFFC5C6D3` | Number under the name, call state, quality labels and the icons of the round buttons |
 | `controlColor` | `Int` | `0xFF3F4759` | Buttons and keypad |
 | `answerColor` | `Int` | `0xFF32B366` | |
 | `rejectColor` | `Int` | `0xFFBA1A1A` | |
-| `avatarColor` | `Int` | `0xFF1E5EFF` | The initial on it stays white |
-| `showsQuality` | `Boolean` | `true` | Panel with MOS, jitter, loss, latency and a 30-second chart |
+| `avatarColor` | `Int` | `0xFF1E5EFF` | Avatar circle |
+| `avatarTextColor` | `Int` | `0xFFFFFFFF` | The caller's initial, or `NA` when the caller has no name. Since 1.0.1 |
+| `avatarRingColor` | `Int` | `0x00000000` | Ring around the avatar; transparent draws none. Since 1.0.1 |
+| `showsQuality` | `Boolean` | `true` | Row with latency, jitter and packet loss, coloured by level |
 
 Behaviour:
 

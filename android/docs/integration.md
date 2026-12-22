@@ -1,13 +1,13 @@
 # CallCommonKit for Android — Integration Guide
 
 > **Audience:** Android developers integrating voice calling into an app.
-> **Version:** 1.0.0 · Android 7.0 (API 24)+ · compileSdk 36 · JDK 17 · Kotlin / Java
+> **Version:** 1.0.1 · Android 7.0 (API 24)+ · compileSdk 36 · JDK 17 · Kotlin / Java
 
 The public API is a **single class, `CallClient`**, plus its supporting types (`Call`, `CallState`, ...), all in the
 package `vn.vihat.callcommonkit`. Every listener method and every callback runs on the **main thread**. There is
 **one** `CallClient` per process.
 
-> **Known limitation in 1.0.0:** the PRODUCTION backend is not serving yet. Integrate with
+> **Known limitation in 1.0.1:** the PRODUCTION backend is not serving yet. Integrate with
 > `ServerEnvironment.DEVELOPMENT` for now. The default is `PRODUCTION`, so set the value explicitly.
 
 | What you need | Read |
@@ -27,11 +27,11 @@ package `vn.vihat.callcommonkit`. Every listener method and every callback runs 
 
 ## 1. Installation
 
-1. Add `mavenCentral()` and the dependency (Groovy: `implementation 'one.omicx:callcommonkit:1.0.0'`):
+1. Add `mavenCentral()` and the dependency (Groovy: `implementation 'one.omicx:callcommonkit:1.0.1'`):
 
    ```kotlin
    repositories { google(); mavenCentral() }
-   dependencies { implementation("one.omicx:callcommonkit:1.0.0") }
+   dependencies { implementation("one.omicx:callcommonkit:1.0.1") }
    ```
 
 2. Add Firebase Cloud Messaging to your app (`google-services.json`, the Google Services Gradle plugin and
@@ -85,12 +85,12 @@ class MyApp : Application() {
 Both server endpoints ship inside the SDK; the app only picks which one to use:
 
 ```kotlin
-config.environment = ServerEnvironment.PRODUCTION     // default: the live system (not serving yet in 1.0.0)
+config.environment = ServerEnvironment.PRODUCTION     // default: the live system (not serving yet in 1.0.1)
 config.environment = ServerEnvironment.DEVELOPMENT    // the test system, for integration work
 ```
 
 There is no URL to configure: one build serves both, so moving from testing to production is a one-line change and
-not a different dependency. Use `DEVELOPMENT` for all integration work in 1.0.0.
+not a different dependency. Use `DEVELOPMENT` for all integration work in 1.0.1.
 
 ## 3. Signing in an extension
 
@@ -265,8 +265,8 @@ override fun onQualityChanged(client: CallClient, quality: CallQuality, call: Ca
 }
 ```
 
-The SDK call screen already shows these values (MOS, jitter, loss, latency and a 30-second chart) when
-`callScreen.showsQuality` is `true`.
+The SDK call screen already shows latency, jitter and packet loss, coloured by level, when `callScreen.showsQuality`
+is `true`.
 
 ## 5C. Call screen, notifications and texts
 
@@ -279,8 +279,11 @@ val config = CallClientConfiguration().apply {
     callScreen.controlColor = 0xFF3F4759.toInt()
     callScreen.answerColor = 0xFF32B366.toInt()
     callScreen.rejectColor = 0xFFBA1A1A.toInt()
+    callScreen.secondaryTextColor = 0xFFC5C6D3.toInt() // also the icons of the round buttons
     callScreen.avatarColor = 0xFF1E5EFF.toInt()
-    callScreen.showsQuality = true                     // quality panel on the call screen
+    callScreen.avatarTextColor = 0xFFFFFFFF.toInt()   // initial, or "NA" without a name (1.0.1)
+    callScreen.avatarRingColor = 0x00000000           // ring around the avatar, none by default (1.0.1)
+    callScreen.showsQuality = true                     // latency / jitter / packet loss row
     // callScreen.isEnabled = false                    // only if you always show your own call screen
 }
 ```
@@ -299,15 +302,17 @@ val config = CallClientConfiguration().apply {
 
   | Group | Keys |
   |---|---|
-  | Call states | `cck_call_incoming`, `cck_call_calling`, `cck_call_ringing`, `cck_call_connecting`, `cck_call_answering`, `cck_call_ending`, `cck_call_on_hold`, `cck_call_unknown_caller` |
+  | Call states | `cck_call_incoming`, `cck_call_calling`, `cck_call_ringing`, `cck_call_connecting`, `cck_call_answering`, `cck_call_ending`, `cck_call_on_hold`, `cck_call_unknown_caller`, `cck_call_avatar_unknown` |
   | Buttons | `cck_call_answer`, `cck_call_reject`, `cck_call_end`, `cck_call_mute`, `cck_call_keypad`, `cck_call_speaker`, `cck_call_hold`, `cck_call_hide_keypad`, `cck_call_swipe_hint`, `cck_call_state_on`, `cck_call_state_off`, `cck_call_answer_failed` |
-  | End reasons | `cck_call_ended`, `cck_call_ended_declined`, `cck_call_ended_busy`, `cck_call_ended_no_answer`, `cck_call_ended_missed`, `cck_call_ended_not_found`, `cck_call_ended_failed`, `cck_call_ended_elsewhere` |
-  | Quality panel | `cck_call_quality`, `cck_call_quality_good`, `cck_call_quality_medium`, `cck_call_quality_bad`, `cck_call_quality_mos`, `cck_call_quality_jitter`, `cck_call_quality_loss`, `cck_call_quality_latency`, `cck_call_quality_waiting`, `cck_call_quality_window` |
+  | End reasons | `cck_call_ended`, `cck_call_ended_declined`, `cck_call_ended_busy`, `cck_call_ended_no_answer`, `cck_call_ended_missed`, `cck_call_ended_caller_hung_up`, `cck_call_ended_not_found`, `cck_call_ended_failed`, `cck_call_ended_elsewhere` |
+  | Quality row | `cck_call_quality_latency`, `cck_call_quality_jitter`, `cck_call_quality_loss`; `cck_call_quality_good`, `cck_call_quality_medium`, `cck_call_quality_bad` (read by TalkBack) |
   | Notifications | `cck_notification_call`, `cck_notification_in_call`, `cck_notification_incoming`, `cck_notification_connecting`, `cck_notification_service`, `cck_notification_service_ready`, `cck_notification_service_connecting` |
   | Notification channels | `cck_notification_channel_calls`, `cck_notification_channel_calls_description`, `cck_notification_channel_incoming_description`, `cck_notification_channel_missed`, `cck_notification_channel_missed_description` |
   | Missed calls | `cck_notification_missed_title`, `cck_notification_missed_call_back` |
 
-  Keep the placeholders of `cck_call_quality_window` (`%1$s`, `%2$d`) in your translation.
+  `cck_call_ended_caller_hung_up` is shown when an incoming call ends before it is answered and the user did not
+  decline it (the caller hung up, or the call never reached the phone). An outgoing call the far end rejects shows
+  `cck_call_ended_declined`.
 
 - **Notification icon:** every call notification (incoming, ongoing, missed) uses the same small icon. The SDK takes
   your drawable `ic_notification` if your app has one, otherwise your Firebase default notification icon
