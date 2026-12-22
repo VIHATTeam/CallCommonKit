@@ -1,5 +1,63 @@
 # Changelog
 
+## 1.0.7 — 2026-12-22
+
+### Fixed
+- **A push call that never connected could stop the device receiving calls altogether (regression in 1.0.6).**
+  When an incoming push was not followed by a call setup — the caller hung up first, or the network was still
+  coming back — the SDK ended the call internally but, since 1.0.6, failed to remove it. The call stayed on the
+  books as ringing, so every later push was auto-rejected as "another call is already ringing": the phone rang
+  briefly, if at all, and real calls were lost until the app was restarted. The app also received no `callEnded`
+  for the original call. **Anyone on 1.0.6 should upgrade.** 1.0.5 and earlier are not affected.
+- **From the second incoming call of a session, an arriving call could be cut off after about two seconds.**
+  The SDK waits a few seconds after registering for the call setup to arrive before deciding a push was empty,
+  but that window was measured once per app launch instead of once per call. The first call of a session got the
+  full wait; every later one was judged against the first call's clock and was almost always already "late", so a
+  genuine call whose setup took a moment was ended while the caller was still waiting. Each call now gets its own
+  full window.
+- **Registering again while already registered always failed with a timeout after 20 seconds**, even though the
+  server accepted the registration. Apps that let the user switch extension, or re-register when a push token
+  arrives, hit this on every switch. The registration now completes as soon as its own answer arrives.
+- **Registering with a wrong password, or for a different extension, could be reported as a success.** While an
+  account was already registered, a new registration was answered immediately from the old state instead of from
+  the answer to the request just sent. Switching to credentials the server rejects now reports the failure.
+- **Registering with new credentials kept using the old ones unless the app unregistered first.** The SDK reuses
+  one account per SIP user and only read the password, realm and proxy when that account was first created. Calling
+  `register` again after a password change re-sent the old password and reported the resulting success; switching
+  extension left the previous one registered, so an outgoing call could still go out as the old extension. The SDK
+  now drops the previous account whenever the credentials differ. Apps that already unregistered first are
+  unaffected.
+- **A push or an outgoing call arriving during `register` could make it report a failure** even though the
+  registration then succeeded. Both now share the outcome of the same request.
+- **A registration refused for any reason other than bad credentials was reported as a timeout.** Only `401` and
+  `403` were passed on; a `503` from a lost connection, a `5xx` or a `404` left the caller waiting the full 20
+  seconds and lost the real reason. Every answer is now reported with its SIP status.
+- **Switching extension back and forth could report the wrong result.** A late answer for the extension the user
+  had already switched away from could complete the current attempt. Each answer is now matched to the request it
+  belongs to, and a request replaced by a newer one fails with "superseded" instead of hanging.
+- **A call the SDK ended itself was reported to the app as `declined`.** When the SDK gave up on a push with no
+  call setup, or the caller cancelled before the call arrived, the app was told the user had declined — a call the
+  user never saw a decision on. These are now reported as `missed`, which is what they are. A call the user
+  actually declines is unchanged.
+- **An end request refused by the call engine, or by CallKit, is no longer silent.** Both now log the reason and
+  end the call anyway, so a single failure on the end path can never leave a call ringing forever.
+- **A call stuck ringing no longer blocks new calls indefinitely.** A push call that has waited far longer than
+  its setup budget is dropped instead of being allowed to reject the next one.
+- **Ringing leaked a background-execution assertion.** Each ringtone with vibration claimed one and never released
+  it, which slowly ate the app's background budget.
+
+### Notes
+- No API changes. Upgrading from 1.0.5 or 1.0.6 needs no code change.
+- Apps that distinguish end reasons will now see `missed` where 1.0.6 and earlier reported `declined` for calls the
+  user never answered or rejected. This is a behaviour fix, not an API change.
+- Registering now reports the outcome of the request it sends rather than the state the account was already in.
+  An app that relied on an immediate success while registered will now wait for the server's answer. Placing
+  outgoing calls is unaffected and no slower.
+- Known limits, tracked separately: an incoming call whose setup never arrives while the app is suspended can keep
+  the call screen ringing (the SDK holds no background assertion across that window), and a push that arrives
+  after its own call setup is still treated as a second call.
+- `.production` still points at a deployment that is not live yet; use `.development` for integration work.
+
 ## 1.0.6 — 2026-12-22
 
 ### Fixed
