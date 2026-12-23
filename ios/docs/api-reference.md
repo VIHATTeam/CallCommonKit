@@ -1,7 +1,7 @@
 # CallCommonKit iOS — API Reference (1.0.0)
 
 > **Audience:** developers integrating a voice calling SDK into an iOS app.
-> **Version:** 1.0.3 · iOS 15.0+ · **Xcode 27+** · Swift 5 / Objective-C · dynamic framework (xcframework).
+> **Version:** 1.0.8 · iOS 15.0+ · **Xcode 14+** · Swift 5 / Objective-C · dynamic framework (xcframework).
 > Step-by-step integration guide: [integration.md](integration.md). This document lists **every** public API.
 
 Three rules run through everything below:
@@ -882,6 +882,8 @@ one (`init` is unavailable) — a `Call` only ever comes from the SDK.
 | `isOnHold` | `Bool` | Whether the call is on hold |
 | `endReason` | `CallEndReason` | `.notEnded` until `state == .ended` |
 | `sipCode` | `Int` | The call's last SIP status code, `0` when there is none yet. Useful for diagnostics |
+| `hangupCode` | `String?` | The server's own code for why the call ended, when it sent one; `nil` otherwise. See 5.4.1 |
+| `hangupReason` | `String?` | The server's explanation in words, when it sent one; `nil` otherwise. See 5.4.1 |
 | `connectedAt` | `Date?` | When the call became `.active`; `nil` before that. Use it to compute duration |
 | `connection` | `CallConnection` | Audio path condition of the active call |
 
@@ -946,6 +948,54 @@ The numbers are stable: a new reason gets a new number, and nothing is renumbere
 
 Suggestion: show "missed call" for `.missed` and `.noAnswer`; do **not** show it for `.answeredElsewhere` (the user did
 answer, just on another device).
+
+`.missed` also covers an incoming call the SDK ended on the user's behalf — the call arrived but no call setup
+followed, so the phone could not ring. The user made no decision there, which is why it is not `.declined`. The
+same applies when the device was still registering and did not finish in time: the call would have arrived had
+the network been quicker, so it counts as missed.
+
+`.failed` is used when the server **rejected** the device's registration — it answered, and the answer was "not
+you" (401, 403, 404, 407). The device was not allowed to receive the call, so nothing was missed: treat this as
+an account or credential problem to investigate, not as a call to return. A network that was merely slow or
+unreachable, or a server that did not answer, still gives `.missed`.
+
+#### 5.4.1 `hangupCode` and `hangupReason`
+
+Several endings share one SIP code. A call the user declined and a call the server refused both end with 603, so
+`sipCode` alone cannot tell them apart. When the server chooses to explain itself, these two properties carry what
+it said.
+
+| Property | Example |
+|---|---|
+| `hangupCode` | `"sip_number_not_owned"` |
+| `hangupReason` | `"sip_number 84xxxxxxxxx is not an enabled number of domain 13039851"` |
+
+**Both are `nil` unless the server sent an explanation, and that is the normal case.** Treat `nil` as "no extra
+information", never as an error, and never require either value for your call handling to work.
+
+The values come from your telephony server, not from the SDK. The SDK neither defines the set of codes nor
+validates them, so handle a code you do not recognise as an opaque string rather than assuming it cannot occur.
+Ask whoever operates your server which codes it sends before you branch on specific values.
+
+`hangupReason` is written for a human reading a diagnostic, and it may contain a phone number. It is meant for
+support tooling and logs you control — not for showing to the person on the call. Phone numbers inside it are
+masked in the SDK's own diagnostic logs, but the text still appears there as part of the recorded signalling, so
+treat those logs as containing customer data when you collect them.
+
+Not every ending can carry an explanation. When the caller hangs up before the call is answered, the ending is
+driven by a message the device *sends*, so there is nothing to read and both properties stay `nil` even if the
+server would otherwise have explained itself.
+
+```swift
+func callClient(_ client: CallClient, callEnded call: Call) {
+    if let code = call.hangupCode {
+        // The server explained the ending; 603 alone would not have told us this.
+        analytics.record(endedWith: code)
+    }
+    // Always have a path that works without it.
+    showEnded(reason: call.endReason)
+}
+```
 
 ### 5.5 `CallConnection`
 

@@ -448,6 +448,18 @@ SWIFT_CLASS_NAMED("Call")
 @property (nonatomic, readonly) enum CCKCallEndReason endReason;
 /// Last SIP status code of the call (0 when none), for diagnostics.
 @property (nonatomic, readonly) NSInteger sipCode;
+/// The PBX’s own machine-readable reason for ending this call, when it sent one.
+/// <code>nil</code> means the PBX said nothing extra — that is the normal case, not an error, and an app
+/// must keep working without it. Use it to tell apart endings that share a SIP code: a call the
+/// user declined and one the PBX refused both end with 603, but only the second carries a code.
+/// The set of codes is defined by the PBX, not by this SDK, so treat an unknown value as opaque.
+@property (nonatomic, readonly, copy) NSString * _Nullable hangupCode;
+/// The PBX’s human-readable explanation of <code>hangupCode</code>, when it sent one; <code>nil</code> otherwise.
+/// This text comes from the PBX and may name a phone number, so it is intended for diagnostics
+/// and support, not for showing to the person on the call. Phone numbers inside it are masked in
+/// the SDK’s diagnostic logs, but the text itself appears there as part of the recorded
+/// signalling, so treat those logs as carrying customer data when you collect them.
+@property (nonatomic, readonly, copy) NSString * _Nullable hangupReason;
 /// When the call became active; <code>nil</code> before.
 @property (nonatomic, readonly, copy) NSDate * _Nullable connectedAt;
 /// Media path of an active call (<code>.reconnecting</code> while the network switches).

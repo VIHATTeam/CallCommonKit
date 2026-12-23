@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.8 — 2026-12-23
+
+### Fixed
+- **The SDK could not be built with Xcode 26 or any older version (regression in 1.0.2).** Building an app against
+  1.0.2–1.0.7 on Xcode 26.3 failed with hundreds of `Expected '{' in enum` errors. The framework's Swift module
+  interface spelled qualified type names in a form (`Swift::Int`) that no compiler before Swift 6.3 understands, so
+  the moment a project rebuilt the module from that interface it hit a syntax error. Two compiler flags recorded in
+  the same interface were rejected by older compilers as well. 1.0.8 fixes all three and now builds on **Xcode 14
+  and later**. Anyone who pinned an old release to stay on an older Xcode can move to 1.0.8. Every release is now
+  checked for this before it ships.
+
+### Added
+- **`Call.hangupCode` and `Call.hangupReason`:** when the telephony server explains why it ended a call, the
+  explanation now reaches the app. Several endings share one SIP code — a call the user declined and a call the
+  server refused both end with 603 — so `sipCode` alone could not tell them apart. Both properties are `nil`
+  unless the server sent an explanation, which is the normal case; treat `nil` as "no extra information", never
+  as an error. The values are defined by your server, not by the SDK, so handle an unfamiliar code as an opaque
+  string. `hangupReason` is diagnostic text that may contain a phone number: it is meant for support tooling, not
+  for showing to the person on the call. Not every ending carries an explanation — when the caller hangs up before
+  the call is answered there is nothing to read, and both stay `nil`.
+
+### Changed
+- **An incoming call that could not be delivered because the server rejected the device's registration now ends
+  as `.failed` instead of `.missed`.** The user missed nothing there: the device was not allowed to receive the
+  call, so counting it as a missed call put account and credential problems into missed-call statistics. This
+  applies only when the server actually answered and rejected the registration (401, 403, 404, 407). Everything
+  else still ends the call as `.missed` — a slow or lost network, a server that did not answer at all, or a
+  server-side error — because in all of those the call would have arrived had the conditions been better.
+
 ## 1.0.7 — 2026-12-22
 
 ### Fixed

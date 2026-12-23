@@ -1,7 +1,7 @@
 # CallCommonKit for iOS — Integration Guide
 
 > **Audience:** iOS developers integrating voice calling into an app.
-> **Version:** 1.0.3 · iOS 15.0+ · **Xcode 27+** · Swift 5 / Objective-C
+> **Version:** 1.0.8 · iOS 15.0+ · **Xcode 14+** · Swift 5 / Objective-C
 
 The public API is a **single class, `CallClient`**, plus its supporting types (`Call`, `CallState`, …). Every callback
 and completion handler runs on the **main queue**. There is **one** `CallClient` per process.
@@ -19,15 +19,20 @@ This guide takes you from nothing to your first call. When you need more depth:
 | | |
 |---|---|
 | iOS | 15.0 or later |
-| Xcode | **27 or later** |
+| Xcode | **14 or later** |
 | Language | Swift 5 or Objective-C |
 
-**Xcode 27 is a hard requirement from 1.0.2 on.** The framework ships a Swift module interface built by the Swift 6.4
-compiler, which writes qualified names in the module-selector form (`Swift::Int`). Xcode 26 and earlier cannot parse it
-and fail with a syntax error when they rebuild the module from the interface.
+**1.0.2 through 1.0.7 required Xcode 27 and failed to build on anything older**, with hundreds of
+`Expected '{' in enum` errors. Those versions shipped a Swift module interface written by a new compiler in a form
+older ones cannot read. **1.0.8 fixes this.** If you are stuck on an older Xcode, upgrade to 1.0.8 rather than
+pinning an old release.
 
-Apps that must stay on Xcode 26 or support iOS 13/14 should pin **1.0.1**, which was built with Swift 6.3 and targets
-iOS 13.0.
+Xcode 14 is the floor because the interface uses `any` for existential types (Swift 5.6) and records
+`-enable-bare-slash-regex` (Swift 5.7); your compiler replays those when it rebuilds the module, and an older one
+stops with an error. Nothing in 1.0.8 needs a newer compiler than that, and the released package is checked
+against this on every build.
+
+Apps that must support iOS 13 or 14 should pin **1.0.1**, the last release targeting iOS 13.0.
 
 ## 1. Installation
 
