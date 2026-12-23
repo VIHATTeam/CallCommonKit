@@ -14,9 +14,9 @@ Android) and push.
 | | |
 |---|---|
 | iOS | 15.0 or later |
-| Xcode | 27 or later (CallCommonKit 1.0.x is built with Swift 6.4; older Xcode cannot read its module interface) |
+| Xcode | 15 or later (the Flutter minimum; the plugin's iOS binaries are readable from Xcode 14) |
 | Flutter | 3.47.1 or later (tested with 3.47.1) |
-| CallCommonKit iOS | 1.0.7 (bundled with the plugin) |
+| CallCommonKit iOS | 1.0.8 (bundled with the plugin) |
 | Xcode capabilities | *Push Notifications*; *Background Modes*: **Voice over IP** and **Audio, AirPlay, and Picture in Picture** |
 | `Info.plist` | `NSMicrophoneUsageDescription` |
 | Android | `minSdk` 24, `compileSdk` 36, JDK 17 |

@@ -22,6 +22,8 @@ Call callFromMessage(CallMessage m) => Call(
       ? null
       : DateTime.fromMillisecondsSinceEpoch(m.connectedAtMs!, isUtc: true),
   connection: CallConnection.fromValue(m.connection),
+  hangupCode: m.hangupCode,
+  hangupReason: m.hangupReason,
 );
 
 SipCredentials credentialsFromMessage(SipCredentialsMessage m) =>

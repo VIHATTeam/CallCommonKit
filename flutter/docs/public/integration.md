@@ -24,7 +24,7 @@ errors) are the same on both platforms. The Android native docs live beside the 
    - *Push Notifications*.
    - *Background Modes*: **Voice over IP** and **Audio, AirPlay, and Picture in Picture**.
 3. `ios/Runner/Info.plist`: add `NSMicrophoneUsageDescription` with the text shown in the microphone prompt.
-4. Set the iOS deployment target to 15.0 or later (the minimum of CallCommonKit 1.0.7), and build with Xcode 27 or later.
+4. Set the iOS deployment target to 15.0 or later (the minimum of CallCommonKit 1.0.8), and build with Xcode 15 or later (the Flutter minimum).
 
 ### Simulator builds with CocoaPods
 

@@ -20,6 +20,8 @@ class Call {
     required this.sipCode,
     this.connectedAt,
     required this.connection,
+    this.hangupCode,
+    this.hangupReason,
   });
 
   /// Call identifier (a UUID string).
@@ -58,6 +60,18 @@ class Call {
   /// Connection health.
   final CallConnection connection;
 
+  /// Why the PBX ended the call, as a code it defines (for example `sip_number_not_owned`), or null.
+  ///
+  /// Read from the message that ended the call; null is normal (most PBXs send nothing, and a call ended by a
+  /// message this device sent, such as hanging up, has none). Treat unknown values as opaque text. Always comes from
+  /// the same message as [hangupReason]. Android: always null until the native SDK reports it.
+  final String? hangupCode;
+
+  /// The PBX's human-readable text for [hangupCode], or null.
+  ///
+  /// May contain a phone number: treat it as personal data and do not log it. It is not included in [toString].
+  final String? hangupReason;
+
   @override
   bool operator ==(Object other) =>
       other is Call &&
@@ -72,7 +86,9 @@ class Call {
       other.endReason == endReason &&
       other.sipCode == sipCode &&
       other.connectedAt == connectedAt &&
-      other.connection == connection;
+      other.connection == connection &&
+      other.hangupCode == hangupCode &&
+      other.hangupReason == hangupReason;
 
   @override
   int get hashCode => Object.hash(
@@ -88,6 +104,8 @@ class Call {
     sipCode,
     connectedAt,
     connection,
+    hangupCode,
+    hangupReason,
   );
 
   /// Contains no phone number, like the native description.

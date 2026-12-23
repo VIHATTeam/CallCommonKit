@@ -1,6 +1,6 @@
 // swift-interface-format-version: 1.0
 // swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
-// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name call_common_kit
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-bare-slash-regex -module-name call_common_kit
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
 import CallCommonKit
 import Flutter
@@ -10,13 +10,13 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import os
-@objc @_hasMissingDesignatedInitializers final public class CallCommonKitPlugin : ObjectiveC::NSObject, Flutter::FlutterPlugin {
+@objc @_hasMissingDesignatedInitializers final public class CallCommonKitPlugin : ObjectiveC.NSObject, Flutter.FlutterPlugin {
   @discardableResult
-  @_Concurrency::MainActor public static func setUp(_ customize: ((CallCommonKit::CallClientConfiguration) -> Swift::Void)? = nil) -> Swift::Bool
-  @_Concurrency::MainActor public static var client: CallCommonKit::CallClient? {
+  @_Concurrency.MainActor public static func setUp(_ customize: ((CallCommonKit.CallClientConfiguration) -> Swift.Void)? = nil) -> Swift.Bool
+  @_Concurrency.MainActor public static var client: CallCommonKit.CallClient? {
     get
   }
-  @objc public static func register(with registrar: any Flutter::FlutterPluginRegistrar)
-  @objc final public func detachFromEngine(for registrar: any Flutter::FlutterPluginRegistrar)
+  @objc public static func register(with registrar: any Flutter.FlutterPluginRegistrar)
+  @objc final public func detachFromEngine(for registrar: any Flutter.FlutterPluginRegistrar)
   @objc deinit
 }

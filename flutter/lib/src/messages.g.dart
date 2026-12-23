@@ -126,6 +126,8 @@ class CallMessage {
     required this.sipCode,
     this.connectedAtMs,
     required this.connection,
+    this.hangupCode,
+    this.hangupReason,
   });
 
   /// Native `Call.id` as a UUID string.
@@ -158,6 +160,13 @@ class CallMessage {
   /// `CallConnection` number.
   int connection;
 
+  /// Native `Call.hangupCode` (PBX-defined text); null when the PBX sent none. Added in 1.0.2.
+  String? hangupCode;
+
+  /// Native `Call.hangupReason` (PBX-defined text, may contain a phone number); null when the PBX sent none.
+  /// Added in 1.0.2.
+  String? hangupReason;
+
   List<Object?> _toList() {
     return <Object?>[
       id,
@@ -172,6 +181,8 @@ class CallMessage {
       sipCode,
       connectedAtMs,
       connection,
+      hangupCode,
+      hangupReason,
     ];
   }
 
@@ -194,6 +205,8 @@ class CallMessage {
       sipCode: result[9]! as int,
       connectedAtMs: result[10] as int?,
       connection: result[11]! as int,
+      hangupCode: result[12] as String?,
+      hangupReason: result[13] as String?,
     );
   }
 
@@ -217,7 +230,9 @@ class CallMessage {
         _deepEquals(endReason, other.endReason) &&
         _deepEquals(sipCode, other.sipCode) &&
         _deepEquals(connectedAtMs, other.connectedAtMs) &&
-        _deepEquals(connection, other.connection);
+        _deepEquals(connection, other.connection) &&
+        _deepEquals(hangupCode, other.hangupCode) &&
+        _deepEquals(hangupReason, other.hangupReason);
   }
 
   @override
@@ -226,7 +241,7 @@ class CallMessage {
 
   @override
   String toString() {
-    return 'CallMessage(id: $id, direction: $direction, remoteNumber: $remoteNumber, remoteName: $remoteName, state: $state, isVideo: $isVideo, isMuted: $isMuted, isOnHold: $isOnHold, endReason: $endReason, sipCode: $sipCode, connectedAtMs: $connectedAtMs, connection: $connection)';
+    return 'CallMessage(id: $id, direction: $direction, remoteNumber: $remoteNumber, remoteName: $remoteName, state: $state, isVideo: $isVideo, isMuted: $isMuted, isOnHold: $isOnHold, endReason: $endReason, sipCode: $sipCode, connectedAtMs: $connectedAtMs, connection: $connection, hangupCode: $hangupCode, hangupReason: $hangupReason)';
   }
 }
 

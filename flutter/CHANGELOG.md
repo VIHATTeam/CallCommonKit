@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.0.2 — 2026-12-23
+
+| Native SDK | Version | Flutter tested |
+|---|---|---|
+| CallCommonKit iOS | 1.0.8 | 3.47.1, 3.50.1 (builds) |
+| CallCommonKit Android | 1.0.1 | 3.47.1, 3.50.1 (builds) |
+
+### Fixed
+
+- iOS: the plugin can be built with Xcode 26 and older again. 1.0.0 and 1.0.1 failed on Xcode 26 with hundreds of
+  `Expected '{' in enum` errors, because both the plugin's iOS binary and CallCommonKit iOS were built with a newer
+  Swift compiler whose module interface older Xcode cannot read. The requirement is now Xcode 15 or later (the
+  Flutter minimum). If you stayed on 1.0.0 because of this, upgrade.
+
+### Added
+
+- `Call.hangupCode` and `Call.hangupReason` (`String?`): the telephony server's own explanation of why it ended the
+  call, so that endings sharing one `sipCode` can be told apart (for example a call the user declined and a call the
+  server refused both end with 603). `null` is the normal case: most servers send nothing, and a call ended by a
+  message this device sent (for example the caller hanging up before the call was answered) carries none. The values
+  are defined by your server; treat an unfamiliar code as opaque text. `hangupReason` may contain a phone number: it
+  is meant for support tooling, not for display, and it is not part of `Call.toString`. Both are compared by `==`.
+  iOS only for now: on Android both are always `null`.
+
+### Changed
+
+- iOS: an incoming call that cannot be delivered because the server rejected the device's registration (401, 403,
+  404, 407) now ends with `CallEndReason.failed` instead of `missed`. Every other undelivered call still ends with
+  `missed`.
+
 ## 1.0.1 — 2026-12-22
 
 | Native SDK | Version | Flutter tested |
