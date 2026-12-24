@@ -10,7 +10,7 @@ This repository holds the **packaged builds and documentation** for each platfor
 | Platform | Version | Status | Documentation |
 |---|---|---|---|
 | [iOS](ios/) | **1.0.8** | Released | [ios/README.md](ios/README.md) |
-| Android | — | In development | — |
+| [Android](android/) | **1.0.2** | Released | [android/README.md](android/README.md) |
 | Flutter | — | In development | — |
 | React Native | — | In development | — |
 

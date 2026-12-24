@@ -2,7 +2,7 @@
 
 > **Audience:** Android developers who have read the [integration guide](integration.md) and need to know *what happens
 > when*, so they can put their own code in the right place.
-> **Version:** 1.0.1 · Android 7.0 (API 24)+
+> **Version:** 1.0.2 · Android 7.0 (API 24)+
 
 This document describes the order of events. Setup and the full error-code table live in `integration.md`; error codes
 appear here only when they are the outcome of a specific step.

@@ -3,6 +3,15 @@
 All notable changes to the Android SDK. Maven coordinates: `one.omicx:callcommonkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] — 2026-12-24
+
+### Fixed
+- **Crash (native) when the app was reopened right after being closed.** If the SDK stopped and restarted its call
+  engine within a second or two (for example a force-stop followed by an immediate relaunch with
+  `keepRegisteredInForeground`), Android could run two instances of the SDK's service at once. The new instance
+  removed the engine while the old one was still shutting it down, and the app crashed. The new instance now waits
+  for the old one to finish, then starts the engine itself. No API change.
+
 ## [1.0.1] — 2026-12-22
 
 ### Changed
