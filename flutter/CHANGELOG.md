@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.3 — 2026-12-24
+
+| Native SDK | Version | Flutter tested |
+|---|---|---|
+| CallCommonKit iOS | 1.0.8 | 3.47.1, 3.50.1 (builds, plugin registered) |
+| CallCommonKit Android | 1.0.1 | 3.47.1, 3.50.1 (builds, plugin registered) |
+
+### Fixed
+
+- Android: the plugin is registered with the Flutter engine again. In 1.0.0, 1.0.1 and 1.0.2 installed from pub.dev,
+  the Flutter tool left `CallCommonKitPlugin` out of the app's `GeneratedPluginRegistrant`, so `CallClient.attach()`
+  failed with `Unable to establish connection on channel: "dev.flutter.pigeon.call_common_kit.CallClientHostApi.attach"`
+  and every later call threw `Bad state: CallClient.attach() must complete before using the client.` The app built
+  and ran without any other error. iOS was not affected. Upgrade, then run `flutter clean` and rebuild so the
+  registrant is generated again.
+
+  If you register the plugin by hand as a workaround (for example in `MainActivity.configureFlutterEngine`), guard it
+  with `flutterEngine.plugins.has(CallCommonKitPlugin::class.java)` or remove it after upgrading, so the plugin is not
+  attached twice.
+
 ## 1.0.2 — 2026-12-23
 
 | Native SDK | Version | Flutter tested |

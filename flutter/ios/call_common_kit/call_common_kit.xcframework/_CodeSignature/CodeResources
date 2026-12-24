@@ -10,7 +10,7 @@
 		</data>
 		<key>ios-arm64-simulator/call_common_kit.framework/Info.plist</key>
 		<data>
-		uvxh8CNkdSre+qqmzttUm2pxvoE=
+		tGMc8mg7VxpcgVp85m7vqBneRqo=
 		</data>
 		<key>ios-arm64-simulator/call_common_kit.framework/Modules/call_common_kit.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
@@ -38,7 +38,7 @@
 		</data>
 		<key>ios-arm64/call_common_kit.framework/Info.plist</key>
 		<data>
-		nar0CVCLoOnIsHotAjRdTK8WohA=
+		lYebfMrlrfNNdxPmTJf1WRKcE4k=
 		</data>
 		<key>ios-arm64/call_common_kit.framework/Modules/call_common_kit.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
@@ -74,7 +74,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kbkdS2nmGE0eISYLw1Wx6Ldb7ShT8ONtjsKDLtY+IEQ=
+			P1gh93oqlKAXGZcmDUiOrYSQ+lV3ybeC4fb9YHGL5lU=
 			</data>
 		</dict>
 		<key>ios-arm64-simulator/call_common_kit.framework/Modules/call_common_kit.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
@@ -123,7 +123,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3Frw8TdOxlmhgyshecdTXiU4SUceMZX76zDtvrCgpP4=
+			iyMEr/RkuvAJqiyJO/0n3ATbEKlmiQvmUxwaYp5oZQs=
 			</data>
 		</dict>
 		<key>ios-arm64/call_common_kit.framework/Modules/call_common_kit.swiftmodule/arm64-apple-ios.swiftdoc</key>

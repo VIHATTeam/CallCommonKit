@@ -1,5 +1,5 @@
 group = "vn.vihat.callcommonkit.flutter"
-version = "1.0.2"
+version = "1.0.3"
 
 // Native CallCommonKit Android, same version as the iOS pin policy: exact version, from Maven Central.
 val callCommonKitVersion = "1.0.1"
