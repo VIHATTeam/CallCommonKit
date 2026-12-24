@@ -3,6 +3,24 @@
 All notable changes to the Android SDK. Maven coordinates: `one.omicx:callcommonkit`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] — 2026-12-24
+
+### Fixed
+- **Calls refused after the app was reopened right after being closed (regression in 1.0.2).** In the case 1.0.2
+  fixed, the extension registered but every outgoing call failed with `registrationFailed` until the app was closed
+  and reopened. The old service instance no longer resets the running state of the new one.
+- **One-way audio about 25 seconds into some calls.** The SDK took a peer that sends voice-quality reports only
+  rarely for a lost connection, renegotiated the call's media on a healthy network, and incoming audio did not come
+  back. It now treats missing reports as a problem only for a peer that had been sending them regularly.
+- **Call quality numbers (`CallQuality`, call screen quality row) now describe the call as it is now.**
+  - `jitter`: the current jitter of the worse direction; a spike of a second or two is ignored (median of the last
+    5 seconds). Before, it was the average of the whole call for both directions added together, so one bad sample
+    could show several seconds of jitter for minutes on a good call.
+  - `latency`: still the round trip, now from the latest round-trip measurement and the corrected jitter.
+  - `packetLoss`: the worse direction (incoming loss over the last ~10 seconds). Before, it was the average of both
+    directions since the call started, which halved one-way loss and hid a fresh loss burst in a long call.
+  - `mos`: follows from the corrected inputs; how it is calculated has not changed.
+
 ## [1.0.2] — 2026-12-24
 
 ### Fixed

@@ -104,7 +104,7 @@ Check in order:
    notification path.
 8. **Is the device registered right now?** With `keepRegisteredInForeground = false` (default) the device registers only
    on a push or when placing a call. That is correct and saves battery.
-9. **Server.** `environment` must point to a backend that is serving: in 1.0.2 use `DEVELOPMENT`.
+9. **Server.** `environment` must point to a backend that is serving: in 1.0.3 use `DEVELOPMENT`.
 
 ### 2.3 The call connects but there is no audio
 
@@ -171,7 +171,7 @@ The SDK follows SemVer `X.Y.Z`:
 Change the version in your dependency and sync:
 
 ```kotlin
-implementation("one.omicx:callcommonkit:1.0.2")
+implementation("one.omicx:callcommonkit:1.0.3")
 ```
 
 After upgrading, read the [CHANGELOG](../CHANGELOG.md) and test one outgoing and one incoming call (with the app in the
@@ -184,7 +184,7 @@ Each artifact on Maven Central has a GPG signature. To check a downloaded AAR:
 
 ```bash
 gpg --keyserver keyserver.ubuntu.com --recv-keys <published with the release>
-gpg --verify callcommonkit-1.0.2.aar.asc callcommonkit-1.0.2.aar
+gpg --verify callcommonkit-1.0.3.aar.asc callcommonkit-1.0.3.aar
 ```
 
 The output must say `Good signature` with the key fingerprint `<published with the release>`. If it does not, **do not
@@ -259,7 +259,7 @@ The AAR carries native libraries for four ABIs. Play delivers only the ABI of ea
 a user's phone is much smaller than the AAR itself.
 
 **Is the production backend available?**
-Not yet in 1.0.2. Integrate with `ServerEnvironment.DEVELOPMENT` and switch to `PRODUCTION` when it is announced: it is a
+Not yet in 1.0.3. Integrate with `ServerEnvironment.DEVELOPMENT` and switch to `PRODUCTION` when it is announced: it is a
 one-line change.
 
 ---

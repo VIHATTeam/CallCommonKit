@@ -1,6 +1,6 @@
 # CallCommonKit for Android — API Reference
 
-> **Version:** 1.0.2 · Package `vn.vihat.callcommonkit` (the only public package)
+> **Version:** 1.0.3 · Package `vn.vihat.callcommonkit` (the only public package)
 
 Conventions used throughout:
 
@@ -193,7 +193,7 @@ class CallClientConfiguration()     // mutable until passed to CallClient
 | `keepRegisteredInForeground` | `Boolean` | `false` | Initial value; changeable later on the client |
 | `logLevel` | `LogLevel` | `INFO` | |
 | `logHandler` | `LogHandler?` | `null` | Receives every log line, on the logging thread |
-| `environment` | `ServerEnvironment` | `PRODUCTION` | Picks one of the two backends built into the SDK. No URL is ever configured. **In 1.0.2 the production backend is not serving yet: use `DEVELOPMENT`** |
+| `environment` | `ServerEnvironment` | `PRODUCTION` | Picks one of the two backends built into the SDK. No URL is ever configured. **In 1.0.3 the production backend is not serving yet: use `DEVELOPMENT`** |
 | `firebaseProjectId` | `String?` | `null` | Sent with the push registration when your app uses several Firebase projects |
 | `includesCallsInRecents` | `Boolean` | `true` | Writes incoming, outgoing and missed calls to the device call history. Needs the `WRITE_CALL_LOG` runtime permission (nothing is written without it) |
 | `showsMissedCallNotification` | `Boolean` | `true` | Posts a "Missed call" notification with a *Call back* action when an incoming call ends as `MISSED`. Turn it off if your app posts its own |
@@ -293,9 +293,9 @@ call", not "same state". `toString()` is compact and redacted (never a full numb
 |---|---|---|
 | `level` | `CallQuality.Level` | `GOOD`, `MEDIUM`, `BAD` |
 | `mos` | `Double` | 1 (bad) to 5 (excellent) |
-| `jitter` | `Double` | milliseconds |
-| `packetLoss` | `Double` | percent |
-| `latency` | `Double` | round trip, milliseconds |
+| `jitter` | `Double` | milliseconds; current jitter of the worse direction (1.0.3) |
+| `packetLoss` | `Double` | percent; worse direction, incoming over the last ~10 s (1.0.3) |
+| `latency` | `Double` | round trip, milliseconds; from the latest measurement (1.0.3) |
 
 ---
 

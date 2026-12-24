@@ -1,13 +1,13 @@
 # CallCommonKit for Android — Integration Guide
 
 > **Audience:** Android developers integrating voice calling into an app.
-> **Version:** 1.0.2 · Android 7.0 (API 24)+ · compileSdk 36 · JDK 17 · Kotlin / Java
+> **Version:** 1.0.3 · Android 7.0 (API 24)+ · compileSdk 36 · JDK 17 · Kotlin / Java
 
 The public API is a **single class, `CallClient`**, plus its supporting types (`Call`, `CallState`, ...), all in the
 package `vn.vihat.callcommonkit`. Every listener method and every callback runs on the **main thread**. There is
 **one** `CallClient` per process.
 
-> **Known limitation in 1.0.2:** the PRODUCTION backend is not serving yet. Integrate with
+> **Known limitation in 1.0.3:** the PRODUCTION backend is not serving yet. Integrate with
 > `ServerEnvironment.DEVELOPMENT` for now. The default is `PRODUCTION`, so set the value explicitly.
 
 | What you need | Read |
@@ -27,11 +27,11 @@ package `vn.vihat.callcommonkit`. Every listener method and every callback runs 
 
 ## 1. Installation
 
-1. Add `mavenCentral()` and the dependency (Groovy: `implementation 'one.omicx:callcommonkit:1.0.2'`):
+1. Add `mavenCentral()` and the dependency (Groovy: `implementation 'one.omicx:callcommonkit:1.0.3'`):
 
    ```kotlin
    repositories { google(); mavenCentral() }
-   dependencies { implementation("one.omicx:callcommonkit:1.0.2") }
+   dependencies { implementation("one.omicx:callcommonkit:1.0.3") }
    ```
 
 2. Add Firebase Cloud Messaging to your app (`google-services.json`, the Google Services Gradle plugin and
@@ -85,12 +85,12 @@ class MyApp : Application() {
 Both server endpoints ship inside the SDK; the app only picks which one to use:
 
 ```kotlin
-config.environment = ServerEnvironment.PRODUCTION     // default: the live system (not serving yet in 1.0.2)
+config.environment = ServerEnvironment.PRODUCTION     // default: the live system (not serving yet in 1.0.3)
 config.environment = ServerEnvironment.DEVELOPMENT    // the test system, for integration work
 ```
 
 There is no URL to configure: one build serves both, so moving from testing to production is a one-line change and
-not a different dependency. Use `DEVELOPMENT` for all integration work in 1.0.2.
+not a different dependency. Use `DEVELOPMENT` for all integration work in 1.0.3.
 
 ## 3. Signing in an extension
 

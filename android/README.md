@@ -1,8 +1,8 @@
 # CallCommonKit for Android
 
-**Version 1.0.2** · Android 7.0 (API 24)+ · Kotlin / Java · AAR on Maven Central
+**Version 1.0.3** · Android 7.0 (API 24)+ · Kotlin / Java · AAR on Maven Central
 
-> **Known limitation in 1.0.2:** the PRODUCTION backend is not serving yet. Integrate with
+> **Known limitation in 1.0.3:** the PRODUCTION backend is not serving yet. Integrate with
 > `ServerEnvironment.DEVELOPMENT` for now (see [docs/integration.md](docs/integration.md)); switching to production
 > later is a one-line change.
 
@@ -34,7 +34,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("one.omicx:callcommonkit:1.0.2")
+    implementation("one.omicx:callcommonkit:1.0.3")
 }
 ```
 
@@ -51,7 +51,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle
 dependencies {
-    implementation 'one.omicx:callcommonkit:1.0.2'
+    implementation 'one.omicx:callcommonkit:1.0.3'
 }
 ```
 
@@ -134,7 +134,7 @@ file next to them. To check an AAR you downloaded:
 
 ```bash
 gpg --keyserver keyserver.ubuntu.com --recv-keys EAD5BDF7131E625A0474699FB6D94D38308E4DE9
-gpg --verify callcommonkit-1.0.2.aar.asc callcommonkit-1.0.2.aar
+gpg --verify callcommonkit-1.0.3.aar.asc callcommonkit-1.0.3.aar
 ```
 
 The output must say `Good signature` and show the key fingerprint `EAD5BDF7131E625A0474699FB6D94D38308E4DE9`. If it does not,
