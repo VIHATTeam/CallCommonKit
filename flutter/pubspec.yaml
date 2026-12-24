@@ -1,6 +1,6 @@
 name: call_common_kit
 description: "Flutter plugin for the CallCommonKit calling SDK: a thin bridge for placing and receiving audio calls."
-version: 1.0.3
+version: 1.0.4
 homepage: https://github.com/VIHATTeam/CallCommonKit/tree/main/flutter
 repository: https://github.com/VIHATTeam/CallCommonKit/tree/main/flutter
 issue_tracker: https://github.com/VIHATTeam/CallCommonKit/issues

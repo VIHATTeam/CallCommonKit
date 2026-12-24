@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.4 — 2026-12-24
+
+| Native SDK | Version | Flutter tested |
+|---|---|---|
+| CallCommonKit iOS | 1.0.8 | 3.47.1, 3.50.1 (builds, plugin registered) |
+| CallCommonKit Android | 1.0.2 | 3.47.1, 3.50.1 (builds, plugin registered) |
+
+### Fixed
+
+- Android: no more native crash when the app is reopened right after being closed (for example a force-stop followed
+  by an immediate relaunch, or an automated test that relaunches the app). CallCommonKit Android 1.0.2 waits for the
+  previous instance of its service to finish shutting down before it starts the call engine again. In that case
+  registration takes about 3 seconds longer. If the previous instance does not finish within 10 seconds, registration
+  reports an error instead of crashing. No API change.
+
 ## 1.0.3 — 2026-12-24
 
 | Native SDK | Version | Flutter tested |
