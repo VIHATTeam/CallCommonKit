@@ -405,7 +405,7 @@ own call screen.
 | `minSdk` | 24 or later |
 | `compileSdk` | 36 |
 | JDK | 17 |
-| CallCommonKit Android | 1.0.2, from Maven Central (`one.omicx:callcommonkit`), pulled in by the plugin |
+| CallCommonKit Android | 1.0.3, from Maven Central (`one.omicx:callcommonkit`), pulled in by the plugin |
 
 In `android/app/build.gradle.kts` set `minSdk = maxOf(flutter.minSdkVersion, 24)`.
 

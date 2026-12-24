@@ -2,7 +2,7 @@
 # Binary form: the Swift bridge ships compiled (call_common_kit.xcframework) next to the native CallCommonKit.xcframework.
 Pod::Spec.new do |s|
   s.name             = 'call_common_kit'
-  s.version          = '1.0.4'
+  s.version          = '1.0.5'
   s.summary          = 'Flutter bridge for the CallCommonKit calling SDK.'
   s.description      = <<-DESC
 Thin Flutter bridge over the CallCommonKit native SDK: commands from Dart, events back to Dart.

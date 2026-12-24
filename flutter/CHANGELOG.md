@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.5 — 2026-12-24
+
+| Native SDK | Version | Flutter tested |
+|---|---|---|
+| CallCommonKit iOS | 1.0.8 | 3.47.1, 3.50.1 (builds, plugin registered) |
+| CallCommonKit Android | 1.0.3 | 3.47.1, 3.50.1 (builds, plugin registered) |
+
+### Fixed
+
+- Android: calls work again after the app is reopened right after being closed. In 1.0.4, in the case that release
+  fixed, the extension registered but every outgoing call failed with `registrationFailed` until the app was closed
+  and reopened. If you use 1.0.4, upgrade.
+- Android: no more one-way audio about 25 seconds into some calls. The SDK no longer treats a peer that rarely sends
+  voice-quality reports as a lost connection.
+
+### Changed
+
+- Android: `CallQuality` now describes the call as it is now, not averaged over the whole call. `jitter` is the
+  current jitter of the worse direction (short spikes ignored), `packetLoss` is the worse direction over the last
+  ~10 seconds, `latency` is the latest round-trip measurement, and `mos` follows from them. Units are unchanged.
+  Expect lower, steadier jitter and loss on good calls and a faster reaction to a fresh loss burst.
+
 ## 1.0.4 — 2026-12-24
 
 | Native SDK | Version | Flutter tested |

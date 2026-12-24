@@ -20,7 +20,7 @@ Android) and push.
 | Xcode capabilities | *Push Notifications*; *Background Modes*: **Voice over IP** and **Audio, AirPlay, and Picture in Picture** |
 | `Info.plist` | `NSMicrophoneUsageDescription` |
 | Android | `minSdk` 24, `compileSdk` 36, JDK 17 |
-| CallCommonKit Android | 1.0.2 (`one.omicx:callcommonkit` from Maven Central, pulled in by the plugin) |
+| CallCommonKit Android | 1.0.3 (`one.omicx:callcommonkit` from Maven Central, pulled in by the plugin) |
 
 ## Installation
 
